@@ -1,0 +1,3 @@
+<?PHP
+
+print($_SERVER['DOCUMENT_ROOT']);
