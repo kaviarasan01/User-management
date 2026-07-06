@@ -1,3 +1,60 @@
-<?PHP
+<?php
 
-print($_SERVER['DOCUMENT_ROOT']);
+require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/lib/Database.class.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/REST.api.php");
+
+class API extends REST {
+
+    public $data="";
+
+    private $db= NULL;
+    private $current_call;
+    private $auth=null;
+    private $authError=null;
+
+    public function __construct(){
+        parent::__construct();
+        $this->db = Database::getConnection(); //inintialize database connection
+    }
+
+    public function processApi(){
+        $func = strtolower(trim(str_replace("/","",$_REQUEST['request'])));
+        if ((int)method_exists($this,$func) > 0) {
+            $this->$func();
+        } else {
+            if(isset($_GET['namespace'])){
+                $dir = $_SERVER['DOCUMENT_ROOT']."/user-mgmt/apis/".$_GET['namespace'];
+                $file = $dir.'/'.$func.'php';
+                if(file_exists($file)){
+                    include $file;
+                    $this->current_call = Closure::bind(${func}, $this, get_class());
+                    $this->$func();
+                } else {
+                    $this->response($this->json(array('error' => 'methon_not_found')),404);
+                }
+            }else{
+                $this->response($this->json(array('error' => 'methon_not_found'.$func)),404);
+            }
+        }
+    }
+
+    public function die($e){
+        $data = ['error' => $e->getMessage()];
+        $response_code = 400;
+        if($e->getMessage()=="Expired token" || $e->getMessage()=="Invalid signature" || $e->getMessage()=="Unauthorized"){
+            $response_code = 401;
+        }
+        if($e->getMessage()=="User not found" || $e->getMessage()=="Not found"){
+            $response_code = 404;
+        }
+        $this->response($this->json($data),$response_code);
+    }
+}
+
+// Initiate Library
+$api = new API;
+try {
+    $api->processApi();
+} catch (Exception $e) {
+    $api->die($e);
+}
