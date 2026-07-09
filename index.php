@@ -49,6 +49,13 @@ class API extends REST {
         }
         $this->response($this->json($data),$response_code);
     }
+
+
+    public function json($data){
+        if(is_array($data)){
+            return json_encode($data, JSON_PRETTY_PRINT);
+        }
+    }
 }
 
 // Initiate Library
