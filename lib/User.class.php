@@ -9,7 +9,7 @@ class User{
     public function __construct($identifier= null){
         $this->db = Database::getConnection();
         if ($identifier !== null) {
-            $this->user = $this->getUserById($identifier);
+            $this->load($identifier);
         }
     }
 
@@ -26,15 +26,15 @@ class User{
 
     //create a new account with username, email, and password
     public static function create($username, $email, $password, $cost=12){
-        $this->db = Database::getConnection();
+        $db = Database::getConnection();
         $passwordHash = password_hash($password, PASSWORD_BCRYPT, ['cost' => $cost]);
-        $u=mysqli_real_escape_string($this->db, $username);
-        $e=mysqli_real_escape_string($this->db, $email);
-        $h=mysqli_real_escape_string($this->db, $passwordHash);
+        $u=mysqli_real_escape_string($db, $username);
+        $e=mysqli_real_escape_string($db, $email);
+        $h=mysqli_real_escape_string($db, $passwordHash);
 
         $query = "INSERT INTO users (username, email, password) VALUES ('$u', '$e', '$h')";
-        if (mysqli_query($this->db, $query)){
-            return new User(mysqli_insert_id($this->db));
+        if (mysqli_query($db, $query)){
+            return new User(mysqli_insert_id($db));
         }else{
             throw new Exception("Error creating user: " . mysqli_error($db));
         }
@@ -83,11 +83,13 @@ class User{
     }
     
     public static function all(){
-        $this->db= Database::getConnection();
-        $this->result= mysqli_query($this->db, "SELECT * FROM users ORDER BY id ASC");
+        $db= Database::getConnection();
+        $result= mysqli_query($db, "SELECT * FROM users ORDER BY id ASC");
+        return $result;
 
     }
 
+    //delete user by id
     public function delete(){
         $query = "DELETE FROM users WHERE id=" . $this->getId();
         if(!mysqli_query($this->db, $query)){

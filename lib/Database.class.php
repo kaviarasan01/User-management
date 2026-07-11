@@ -20,6 +20,12 @@ class Database {
             
         }
     }
+
+    public static function getJWTSecret() {
+        if( Database::$config == NULL){
+            Database::getConnection();
+        }
+        return Database::$config['jwt_secret'];
+    }
+    
 }
-
-
