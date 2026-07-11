@@ -2,6 +2,9 @@
 
 require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/lib/Database.class.php");
 require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/REST.api.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/lib/Auth.class.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/lib/User.class.php");
+require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/lib/AuthJWT.class.php");
 
 class API extends REST {
 
@@ -17,23 +20,24 @@ class API extends REST {
         $this->db = Database::getConnection(); //inintialize database connection
     }
 
-    public function processApi(){
-        $func = strtolower(trim(str_replace("/","",$_REQUEST['request'])));
-        if ((int)method_exists($this,$func) > 0) {
+    public function processApi()
+    {
+        $func = strtolower(trim(str_replace("/", "", $_REQUEST['request'] ?? '')));
+        if ((int) method_exists($this,$func) > 0) {
             $this->$func();
         } else {
             if(isset($_GET['namespace'])){
                 $dir = $_SERVER['DOCUMENT_ROOT']."/user-mgmt/apis/".$_GET['namespace'];
-                $file = $dir.'/'.$func.'php';
+                $file = $dir . '/' . $func . '.php';
                 if(file_exists($file)){
                     include $file;
-                    $this->current_call = Closure::bind(${func}, $this, get_class());
-                    $this->$func();
+                    $this->current_call = Closure::bind(${$func}, $this, get_class());
+                    ($this->current_call)();
                 } else {
-                    $this->response($this->json(array('error' => 'methon_not_found')),404);
+                    $this->response($this->json(array('error' => 'method_.not_found')),404);
                 }
             }else{
-                $this->response($this->json(array('error' => 'methon_not_found'.$func)),404);
+                $this->response($this->json(array('error' => 'method_not_found')),404);
             }
         }
     }

@@ -8,6 +8,7 @@ class Database {
         $config_json = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/env.json');
         // print_r($config_json);
         $config = json_decode($config_json, true);
+        Database::$config = $config;
         if (Database::$db != NULL){
             return Database::$db;
         } else {

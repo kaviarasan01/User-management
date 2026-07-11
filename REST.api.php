@@ -1,5 +1,5 @@
 <?php
-    require_once($_SERVER['DOCUMENT_ROOT']."/lib/Database.class.php");
+    require_once($_SERVER['DOCUMENT_ROOT']."/user-mgmt/lib/Database.class.php");
     class REST {
 
         public $_allow = array();
@@ -61,6 +61,7 @@
                         415 => 'Unsupported Media Type',
                         416 => 'Requested Range Not Satisfiable',
                         417 => 'Expectation Failed',
+                        422 => 'Unprocessable Entity',
                         500 => 'Internal Server Error',
                         501 => 'Not Implemented',
                         502 => 'Bad Gateway',
@@ -86,8 +87,8 @@
                     $this->_request = $this->cleanInputs($_GET);
                     break;
                 case "PUT":
-                    parse_str(file_get_contents("php://input"),$this->_request);
-                    $this->_request = $this->cleanInputs($this->_request);
+                    parse_str(file_get_contents("php://input"),$body);
+                    $this->_request = $this->cleanInputs(array_merge($_GET,$body));
                     break;
                 default:
                     $this->response('',406);

@@ -66,9 +66,13 @@ class User{
         return $this->user['email'];
     }
 
-    // public function getPasswordHash(){
-    //     return $this->user['password'];
-    // }
+    public function getPasswordHash(){
+        return $this->user['password'];
+    }
+
+    public function toArray(){
+        return $this->user;
+    }
 
     public function isActive(){
         return (bool)$this->user['active'];
