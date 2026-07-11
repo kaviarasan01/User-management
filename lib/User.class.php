@@ -6,24 +6,94 @@ class User{
     private $db;
     private $user;
 
-    public function __construct($userId = null){
+    public function __construct($identifier= null){
         $this->db = Database::getConnection();
-        $this->user = $userId;
+        if ($identifier !== null) {
+            $this->user = $this->getUserById($identifier);
+        }
     }
 
+    private function load($identifier){
+        $id = mysqli_real_escape_string($this->db, $identifier);
+        $query = "SELECT * FROM users WHERE id='$id' OR username='$id' OR email='$id' LIMIT 1";
+        $result = mysqli_query($this->db, $query);
+        if ($result && mysqli_num_rows($result) === 1) {
+            $this->user = mysqli_fetch_assoc($result);
+        } else {
+            throw new Exception("User not found");
+        }
+    }
+
+    //create a new account with username, email, and password
     public static function create($username, $email, $password, $cost=12){
-        $db = Database::getConnection();
+        $this->db = Database::getConnection();
         $passwordHash = password_hash($password, PASSWORD_BCRYPT, ['cost' => $cost]);
-        $u=mysqli_real_escape_string($db, $username);
-        $e=mysqli_real_escape_string($db, $email);
-        $h=mysqli_real_escape_string($db, $passwordHash);
+        $u=mysqli_real_escape_string($this->db, $username);
+        $e=mysqli_real_escape_string($this->db, $email);
+        $h=mysqli_real_escape_string($this->db, $passwordHash);
 
         $query = "INSERT INTO users (username, email, password) VALUES ('$u', '$e', '$h')";
-        if (mysqli_query($db, $query)){
-            return new User(mysqli_insert_id($db));
+        if (mysqli_query($this->db, $query)){
+            return new User(mysqli_insert_id($this->db));
         }else{
             throw new Exception("Error creating user: " . mysqli_error($db));
         }
+    }
+
+    public static function UserExists($db, $username){
+        $u=mysqli_real_escape_string($db, $username);
+        $query = "SELECT id FROM users WHERE username='$u'";
+        $result = mysqli_query($db, $query);
+        return  $result && mysqli_num_rows($result) > 0;
+    }
+
+     public static function emailExists($db, $email){
+        $e=mysqli_real_escape_string($db, $email);
+        $query = "SELECT id FROM users WHERE email='$e'";
+        $result = mysqli_query($db, $query);
+        return  $result && mysqli_num_rows($result) > 0;
+    }
+
+    public function getId(){
+        return (int)$this->user['id'];
+    }
+
+    public function getUsername(){
+        return $this->user['username'];
+    }
+
+    public function getEmail(){
+        return $this->user['email'];
+    }
+
+    // public function getPasswordHash(){
+    //     return $this->user['password'];
+    // }
+
+    public function isActive(){
+        return (bool)$this->user['active'];
+    }
+
+    public function getCreatedAt(){
+        return $this->user['created_at'];
+    }
+
+    public function getUpdatedAt(){
+        return $this->user['updated_at'];
+    }
+    
+    public static function all(){
+        $this->db= Database::getConnection();
+        $this->result= mysqli_query($this->db, "SELECT * FROM users ORDER BY id ASC");
+
+    }
+
+    public function delete(){
+        $query = "DELETE FROM users WHERE id=" . $this->getId();
+        if(!mysqli_query($this->db, $query)){
+            throw new Exception("Error deleting user: " . mysqli_error($this->db));
+        }
+        return mysqli_affected_rows($this->db) > 0;
     }
 
 }

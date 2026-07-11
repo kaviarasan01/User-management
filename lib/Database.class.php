@@ -13,7 +13,7 @@ class Database {
         } else {
             Database::$db = mysqli_connect($config['server'], $config['username'], $config['password'], $config['database']);
             if (!Database::$db) {
-                die("Connection failed: " . mysqli_connect_error());
+                die("Connection failed: ".mysqli_connect_error());
             }else{
                 return Database::$db;
             }
