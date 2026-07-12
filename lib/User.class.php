@@ -70,10 +70,6 @@ class User{
         return $this->user['password'];
     }
 
-    public function toArray(){
-        return $this->user;
-    }
-
     public function isActive(){
         return (bool)$this->user['active'];
     }
@@ -85,12 +81,27 @@ class User{
     public function getUpdatedAt(){
         return $this->user['updated_at'];
     }
+
+    public function toArray(){
+        return [
+            'id'         => $this->getId(),
+            'username'   => $this->getUsername(),
+            'email'      => $this->getEmail(),
+            'active'     => $this->isActive(),
+            'created_at' => $this->getCreatedAt(),
+            'updated_at' => $this->getUpdatedAt(),
+        ];
+    }
     
     public static function all(){
         $db= Database::getConnection();
-        $result= mysqli_query($db, "SELECT * FROM users ORDER BY id ASC");
-        return $result;
-
+        $result= mysqli_query($db, "SELECT id, username, email, active, created_at, updated_at FROM users ORDER BY id ASC");
+        $rows = [];
+        while($row = mysqli_fetch_assoc($result)){
+            $rows['active'] = (bool)$row['active'];
+            $rows[] = $row;
+        }
+        return $rows;
     }
 
     //delete user by id

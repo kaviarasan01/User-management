@@ -29,7 +29,7 @@ ${basename(__FILE__, '.php')} = function () {
 
             $data=[
                 "message" => "Signup successfully",
-                "user" => $user->getUsername(),
+                "user" => $user->toArray(),
                 "created_at" => $user->getCreatedAt()
                 // "tokens" => $tokens
             ];

@@ -11,7 +11,7 @@ ${basename(__FILE__, '.php')} = function () {
             $tokens = $auth->loginWithPassword($identifier, $password);
             $data=[
                 "message" => "Login successfully",
-                "user" => $auth->getUser()->getUsername(),
+                "user" => $auth->getUser()->toArray(),
                 "tokens" => $tokens
             ];
             $this->response($this->json($data), 200);

@@ -43,7 +43,7 @@ class Auth
         }
         
         $user = new User($claims['sub']);
-        $accessToken = JWT::encode([
+        $accessToken = AuthJWT::encode([
             'sub' => $user->getId(),
             'type' => 'access',
             'exp' => time() + self::ACCESS_TTL

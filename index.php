@@ -18,22 +18,20 @@ class API extends REST {
     public function __construct(){
         parent::__construct();
         $this->db = Database::getConnection(); //inintialize database connection
-        $this->authenticateRequest();
+        $this->auth();
     }
 
-    private function authenticateRequest()
+    public function auth()
     {
-        $headers = function_exists('getallheaders') ? getallheaders() : [];
-        $authorization = $headers['Authorization'] ?? $headers['authorization'] ?? ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
-
-        if (preg_match('/Bearer\s+(.*)$/i', $authorization, $matches)) {
-            $token = trim($matches[1]);
-            if ($token !== '') {
-                $auth = new Auth();
+        $headers = getallheaders();
+        if (isset($headers['Authorization'])) {
+            $parts = explode(' ', trim($headers['Authorization']));
+            if (count($parts) === 2 && strcasecmp($parts[0], 'Bearer') === 0) {
+                $this->auth = new Auth();
                 try {
-                    $auth->loginWithToken($token);
-                    $this->auth = $auth;
+                    $this->auth->loginWithToken($parts[1]);
                 } catch (Exception $e) {
+                    $this->authError = $e;
                     $this->auth = null;
                 }
             }
@@ -74,13 +72,6 @@ class API extends REST {
         $this->response($this->json($data),$response_code);
     }
 
-
-    public function json($data){
-        if(is_array($data)){
-            return json_encode($data, JSON_PRETTY_PRINT);
-        }
-    }
-
     public function isAuthenticated()
     {
         return $this->auth !== null && $this->auth->getUser() !== null;
@@ -89,6 +80,26 @@ class API extends REST {
     public function getAuthenticatedUser()
     {
         return $this->auth ? $this->auth->getUser() : null;
+    }
+
+    public function __call($method, $args)
+    {
+        if (is_callable($this->current_call)) {
+            return call_user_func_array($this->current_call, $args);
+        } else {
+            $this->response($this->json(['error' => 'method_not_callable']), 404);
+        }
+    }
+
+    private function test()
+    {
+        $this->response($this->json(getallheaders()), 200);
+    }
+
+    public function json($data){
+        if(is_array($data)){
+            return json_encode($data, JSON_PRETTY_PRINT);
+        }
     }
 }
 

@@ -3,8 +3,7 @@
 ${basename(__FILE__, '.php')} = function () {
     if($this->isAuthenticated()){
         $data = [
-            "user"=> $this->getAuthenticatedUser()->getUsername(),
-            "email"=> $this->getAuthenticatedUser()->getEmail(),
+            "user"=> $this->getAuthenticatedUser()->toArray(),
         ];
         $this->response($this->json($data), 200);
     } else {
