@@ -1,0 +1,17 @@
+Header add Access-Control-Allow-Origin: *
+Header add Access-Control-Allow-Methods: *
+Header add Access-Control-Request-Headers: *
+RewriteEngine On 
+RewriteBase /user-mgmt/
+
+RewriteRule ^apis/([^/]+)/([^/]+)/?$ index.php?request=$2&namespace=$1 [L,QSA,NC]
+RewriteRule ^([^/]+)?$ index.php?request=$1 [L,QSA,NC]
+RewriteRule ^([^/]+)/([^/]+)?$ index.php?request=$2&namespace=$1 [L,QSA,NC]
+
+#redirecting .php request to 404 error
+RewriteCond %{THE_REQUEST} ^(.+)\.php([#?][^\ ]*)?\ HTTP/
+RewriteRule ^(.+)\.php$ "http://%{HTTP_HOST}/$1" [R=404,L]
+
+#extensionless php urls which using .php file
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/.]+)$ $1.php [L]

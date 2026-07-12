@@ -1,5 +1,6 @@
 <?php
 
+
 ${basename(__FILE__, '.php')} = function () {
     if ($this->get_request_method() == "POST"
         and isset($this->_request['username'])
@@ -24,13 +25,13 @@ ${basename(__FILE__, '.php')} = function () {
         try{
             $user = User::create($username, $email, $password);
             $auth = new Auth();
-            $tokens = $auth->loginWithPassword($username, $password);
+            // $tokens = $auth->loginWithPassword($username, $password);
 
             $data=[
                 "message" => "Signup successfully",
                 "user" => $user->getUsername(),
-                "created_at" => $user->getCreatedAt(),
-                "tokens" => $tokens
+                "created_at" => $user->getCreatedAt()
+                // "tokens" => $tokens
             ];
             $this->response($this->json($data), 201);
         } catch(Exception $e){

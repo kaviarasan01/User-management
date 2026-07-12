@@ -1,4 +1,5 @@
 <?php
+class JWTException extends Exception {}
 
 class AuthJWT{
     public static function encode(array $payload, string $secret, string $alg = 'HS256'): string {
@@ -30,26 +31,26 @@ class AuthJWT{
     public static function decode(string $token, string $secret): array{
         $parts = explode('.', $token);
         if (count($parts) !== 3) {
-            throw new Exception('Invalid token format');
-    }
-    list($headerB64, $payloadB64, $signatureB64) = $parts;
-    $expectedSig = hash_hmac('sha256', "$headerB64.$payloadB64", $secret, true);
-        $providedSig = self::b64urlDecode($sigB64);
+            throw new JWTException('Invalid token format');
+            }
+            list($headerB64, $payloadB64, $signatureB64) = $parts;
+            $expectedSig = hash_hmac('sha256', "$headerB64.$payloadB64", $secret, true);
+            $providedSig = self::base64UrlDecode($signatureB64);
 
-        if (!hash_equals($expectedSig, $providedSig)) {
-            throw new JWTException('Invalid signature');
-        }
+            if (!hash_equals($expectedSig, $providedSig)) {
+                throw new JWTException('Invalid signature');
+            }
 
-        $payload = json_decode(self::b64urlDecode($payloadB64), true);
-        if (!is_array($payload)) {
-            throw new JWTException('Invalid payload');
-        }
+            $payload = json_decode(self::base64UrlDecode($payloadB64), true);
+            if (!is_array($payload)) {
+                throw new JWTException('Invalid payload');
+            }
 
-        if (isset($payload['exp']) && time() >= $payload['exp']) {
-            throw new JWTException('Expired token');
-        }
+            if (isset($payload['exp']) && time() >= $payload['exp']) {
+                throw new JWTException('Expired token');
+            }
 
-        return $payload;
+            return $payload;
     }
 
 }

@@ -18,6 +18,26 @@ class API extends REST {
     public function __construct(){
         parent::__construct();
         $this->db = Database::getConnection(); //inintialize database connection
+        $this->authenticateRequest();
+    }
+
+    private function authenticateRequest()
+    {
+        $headers = function_exists('getallheaders') ? getallheaders() : [];
+        $authorization = $headers['Authorization'] ?? $headers['authorization'] ?? ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
+
+        if (preg_match('/Bearer\s+(.*)$/i', $authorization, $matches)) {
+            $token = trim($matches[1]);
+            if ($token !== '') {
+                $auth = new Auth();
+                try {
+                    $auth->loginWithToken($token);
+                    $this->auth = $auth;
+                } catch (Exception $e) {
+                    $this->auth = null;
+                }
+            }
+        }
     }
 
     public function processApi()
@@ -59,6 +79,16 @@ class API extends REST {
         if(is_array($data)){
             return json_encode($data, JSON_PRETTY_PRINT);
         }
+    }
+
+    public function isAuthenticated()
+    {
+        return $this->auth !== null && $this->auth->getUser() !== null;
+    }
+
+    public function getAuthenticatedUser()
+    {
+        return $this->auth ? $this->auth->getUser() : null;
     }
 }
 
