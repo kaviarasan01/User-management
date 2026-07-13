@@ -5,7 +5,7 @@ class Database {
     static $config;
     public static function getConnection() {
 
-        $config_json = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/env.json');
+        $config_json = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/../../env.json');
         // print_r($config_json);
         $config = json_decode($config_json, true);
         Database::$config = $config;

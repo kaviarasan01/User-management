@@ -1,0 +1,572 @@
+{
+  "info": {
+    "_postman_id": "99a20fd4-2eb9-490c-8f06-9020293017f3",
+    "name": "User-management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29989816"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "username",
+                "value": "hello",
+                "type": "text"
+              },
+              {
+                "key": "password",
+                "value": "ahasl",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "sam",
+                  "type": "text",
+                  "uuid": "319edbdf-c0b3-42dc-8fd4-b375e287742a"
+                },
+                {
+                  "key": "email",
+                  "value": "sames@gamil.com",
+                  "type": "text",
+                  "uuid": "ed81c7f9-1ce6-4556-8379-bbeed4fb0dc2"
+                },
+                {
+                  "key": "password",
+                  "value": "12345697",
+                  "type": "text",
+                  "uuid": "b104cbcd-9f10-4bf1-9bf0-941230d8607e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/auth/signup",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "auth",
+                "signup"
+              ],
+              "query": [
+                {
+                  "key": "request",
+                  "value": "signup",
+                  "disabled": true
+                },
+                {
+                  "key": "namespace",
+                  "value": "auth",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "signup Copy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "username",
+                "value": "hello",
+                "type": "text"
+              },
+              {
+                "key": "password",
+                "value": "ahasl",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "sam",
+                  "type": "text",
+                  "uuid": "319edbdf-c0b3-42dc-8fd4-b375e287742a"
+                },
+                {
+                  "key": "email",
+                  "value": "sames@gamil.com",
+                  "type": "text",
+                  "uuid": "ed81c7f9-1ce6-4556-8379-bbeed4fb0dc2"
+                },
+                {
+                  "key": "password",
+                  "value": "12345697",
+                  "type": "text",
+                  "uuid": "b104cbcd-9f10-4bf1-9bf0-941230d8607e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/auth/signup",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "auth",
+                "signup"
+              ],
+              "query": [
+                {
+                  "key": "request",
+                  "value": "signup",
+                  "disabled": true
+                },
+                {
+                  "key": "namespace",
+                  "value": "auth",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "username",
+                "value": "hello",
+                "type": "text"
+              },
+              {
+                "key": "password",
+                "value": "ahasl",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "sam",
+                  "type": "text",
+                  "uuid": "319edbdf-c0b3-42dc-8fd4-b375e287742a",
+                  "description": "email also can be used"
+                },
+                {
+                  "key": "email",
+                  "value": "sames@gamil.com",
+                  "type": "text",
+                  "uuid": "ed81c7f9-1ce6-4556-8379-bbeed4fb0dc2",
+                  "disabled": true
+                },
+                {
+                  "key": "password",
+                  "value": "12345697",
+                  "type": "text",
+                  "uuid": "b104cbcd-9f10-4bf1-9bf0-941230d8607e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/auth/login",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "auth",
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "current",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "username",
+                "value": "hello",
+                "type": "text"
+              },
+              {
+                "key": "password",
+                "value": "ahasl",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/auth/current",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "auth",
+                "current"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "username",
+                "value": "hello",
+                "type": "text"
+              },
+              {
+                "key": "password",
+                "value": "ahasl",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "refresh_token",
+                  "value": "IntcInR5cFwiOlwiSldUXCIsXCJhbGdcIjpcIkhTMjU2XCJ9Ig.eyJzdWIiOjI3LCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc4NTA2MzEyMX0.B9jA4wak4j70zDPqjvQ4j3pr1TUVHWoa3Lwm1sG0EuQ",
+                  "description": "paste ur refresh token here",
+                  "type": "text",
+                  "uuid": "3b54447c-944e-4dd6-ab38-564409fbe57b"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/auth/refresh",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "account",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_10d1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "type": "text",
+                  "uuid": "994e15ae-6735-4fce-adaa-eee1208cc15f",
+                  "value": "sub5"
+                },
+                {
+                  "key": "email",
+                  "type": "text",
+                  "uuid": "d04e08c0-eea8-404c-b355-01a3ddd33b32",
+                  "value": "sub5@gmail.com"
+                },
+                {
+                  "key": "password",
+                  "type": "text",
+                  "uuid": "299248a2-c07c-456e-893d-0fa873cfa1be",
+                  "value": "12345678"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/accounts/create",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "accounts",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "list_all",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_10d1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/accounts/listall",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "accounts",
+                "listall"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/accounts/get?id=32",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "accounts",
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "32"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/accounts/get?id=32",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "accounts",
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "32"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "http://192.168.1.10/user-mgmt/apis/accounts/get?id=32",
+              "protocol": "http",
+              "host": [
+                "192",
+                "168",
+                "1",
+                "10"
+              ],
+              "path": [
+                "user-mgmt",
+                "apis",
+                "accounts",
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "32"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_secret_10d1",
+      "secret": true
+    }
+  ]
+}
