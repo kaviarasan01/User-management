@@ -113,4 +113,39 @@ class User{
         return mysqli_affected_rows($this->db) > 0;
     }
 
+    public function update($fields)
+    {
+        $sets = [];
+        if (isset($fields['username']) && $fields['username'] !== '') {
+            if (strcasecmp($fields['username'], $this->getUsername()) !== 0
+                && self::usernameExists($this->db, $fields['username'])) {
+                throw new Exception("Username already exists");
+            }
+            $sets[] = "username='" . mysqli_real_escape_string($this->db, $fields['username']) . "'";
+        }
+        if (isset($fields['email']) && $fields['email'] !== '') {
+            if (strcasecmp($fields['email'], $this->getEmail()) !== 0
+                && self::emailExists($this->db, $fields['email'])) {
+                throw new Exception("Email already registered");
+            }
+            $sets[] = "email='" . mysqli_real_escape_string($this->db, $fields['email']) . "'";
+        }
+        if (isset($fields['password']) && $fields['password'] !== '') {
+            $hash = password_hash($fields['password'], PASSWORD_BCRYPT, ['cost' => 12]);
+            $sets[] = "password='" . mysqli_real_escape_string($this->db, $hash) . "'";
+        }
+
+        if (empty($sets)) {
+            return $this;
+        }
+
+        $query = "UPDATE users SET " . implode(', ', $sets) . " WHERE id=" . $this->getId();
+        if (!mysqli_query($this->db, $query)) {
+            throw new Exception("Unable to update account: " . mysqli_error($this->db));
+        }
+
+        $this->load($this->getId());
+        return $this;
+    }
+
 }

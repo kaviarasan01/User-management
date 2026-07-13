@@ -2,7 +2,7 @@ Header add Access-Control-Allow-Origin: *
 Header add Access-Control-Allow-Methods: *
 Header add Access-Control-Request-Headers: *
 RewriteEngine On 
-RewriteBase /user-mgmt/
+RewriteBase /user-mgmt
 
 RewriteRule ^apis/([^/]+)/([^/]+)/?$ index.php?request=$2&namespace=$1 [L,QSA,NC]
 RewriteRule ^([^/]+)?$ index.php?request=$1 [L,QSA,NC]
